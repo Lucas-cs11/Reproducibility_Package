@@ -1,0 +1,87 @@
+# Micro benchmark M16: Repair FAILURE — no admissible candidate improves lex objective
+# t_adj is in T_Delta (sigma_N only). Admissible intervals all produce the same or
+# worse lex objective: cert_count stays 1, overlap width stays >= current width.
+# Repair returns FAILURE because no strictly improving candidate exists.
+#
+# Normal:  t_choice_n [0,0] → t_adj [2,5] → t_c "e_c" [0,0] → p_done. Completion ∈ [2,5].
+# Fault:   t_choice_f(fault) [0,0] → t_f_body [3,4] → t_c "e_c" [0,0] → p_done. Completion ∈ [3,4].
+# Overlap: [3,4] → AMB, width=1.
+#
+# t_adj admissible: [[2,5],[1,5],[2,6]]
+#   [1,5]: normal=[1,5], fault=[3,4], overlap=[3,4] width=1 — same lex (1, 1, C_I=1, m_I=1) vs (1,1,0,0) → worse
+#   [2,6]: normal=[2,6], fault=[3,4], overlap=[3,4] width=1 — same lex (1, 1, C_I=1, m_I=1) vs (1,1,0,0) → worse
+# Both candidates have (1,1,C_I>0,m_I>0) vs current (1,1,0,0) → not lex-improving → FAILURE.
+#
+# This tests the lex objective's C_I and m_I components breaking ties.
+# phi = [e_c], result = AMB, certificate_count = 1
+# Repair: FAILURE (lex not improved by any admissible candidate due to C_I tie-break)
+model_id: M16_repair_failure_lex_tie
+
+semantics:
+  server: single
+  time: strong
+  completion: first_entry
+
+places:
+  - p0
+  - p_n
+  - p_f
+  - p_pre
+  - p_done
+
+transitions:
+  - id: t_choice_n
+    label: ""
+    fault: false
+    adjustable: false
+    interval: [0, 0]
+
+  - id: t_choice_f
+    label: ""
+    fault: true
+    adjustable: false
+    interval: [0, 0]
+
+  - id: t_adj
+    label: ""
+    fault: false
+    adjustable: true
+    interval: [2, 5]
+    admissible_intervals:
+      - [2, 5]
+      - [1, 5]
+      - [2, 6]
+
+  - id: t_f_body
+    label: ""
+    fault: false
+    adjustable: false
+    interval: [3, 4]
+
+  - id: t_c
+    label: "e_c"
+    fault: false
+    adjustable: false
+    interval: [0, 0]
+
+arcs:
+  - [p0, t_choice_n]
+  - [t_choice_n, p_n]
+  - [p0, t_choice_f]
+  - [t_choice_f, p_f]
+  - [p_n, t_adj]
+  - [t_adj, p_pre]
+  - [p_f, t_f_body]
+  - [t_f_body, p_pre]
+  - [p_pre, t_c]
+  - [t_c, p_done]
+
+initial_marking:
+  p0: 1
+
+completion_markings:
+  - {p_done: 1}
+
+bounds:
+  L: 2
+  H: 10

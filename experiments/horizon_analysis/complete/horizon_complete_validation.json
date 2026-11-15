@@ -1,0 +1,129 @@
+{
+ "unique_models": 16038,
+ "h_levels": 5,
+ "records": 80190,
+ "source_new_records": 76440,
+ "source_old_records": 3750,
+ "missing_combinations": 0,
+ "duplicate_combinations": 0,
+ "unexpected_ids": 0,
+ "h_axis_mismatch": 0,
+ "model_hash_conflicts": 0,
+ "non_h_invariant_conflicts": 0,
+ "certificate_mode_mismatches": 0,
+ "amb_monotonicity_violations": 0,
+ "per_horizon_status": {
+  "0.8": {
+   "COMPLETED": 15593,
+   "TIMEOUT": 445
+  },
+  "1.0": {
+   "COMPLETED": 15592,
+   "TIMEOUT": 446
+  },
+  "1.2": {
+   "COMPLETED": 15595,
+   "TIMEOUT": 443
+  },
+  "1.5": {
+   "COMPLETED": 15595,
+   "TIMEOUT": 443
+  },
+  "2.0": {
+   "COMPLETED": 15594,
+   "TIMEOUT": 444
+  }
+ },
+ "per_horizon_verdict": {
+  "0.8": {
+   "AMB": 15593,
+   "INC": 445
+  },
+  "1.0": {
+   "AMB": 15592,
+   "INC": 446
+  },
+  "1.2": {
+   "AMB": 15595,
+   "INC": 443
+  },
+  "1.5": {
+   "AMB": 15595,
+   "INC": 443
+  },
+  "2.0": {
+   "AMB": 15594,
+   "INC": 444
+  }
+ },
+ "records_per_horizon": {
+  "0.8": 16038,
+  "1.0": 16038,
+  "1.2": 16038,
+  "1.5": 16038,
+  "2.0": 16038
+ },
+ "five_level_complete_models": 15586,
+ "models_with_any_timeout": 452,
+ "PASS": true,
+ "workload_counter_identity": {
+  "scg_classes": {
+   "models_checked": 15586,
+   "identical_across_levels": 15586,
+   "changed": 0,
+   "max_delta": 0
+  },
+  "scg_edges": {
+   "models_checked": 15586,
+   "identical_across_levels": 15586,
+   "changed": 0,
+   "max_delta": 0
+  },
+  "sync_states": {
+   "models_checked": 15586,
+   "identical_across_levels": 15586,
+   "changed": 0,
+   "max_delta": 0
+  },
+  "candidate_words": {
+   "models_checked": 15586,
+   "identical_across_levels": 15586,
+   "changed": 0,
+   "max_delta": 0
+  },
+  "temporal_states": {
+   "models_checked": 15586,
+   "identical_across_levels": 15586,
+   "changed": 0,
+   "max_delta": 0
+  },
+  "trace_records": {
+   "models_checked": 15586,
+   "identical_across_levels": 15586,
+   "changed": 0,
+   "max_delta": 0
+  },
+  "terminal_pairs": {
+   "models_checked": 15586,
+   "identical_across_levels": 15586,
+   "changed": 0,
+   "max_delta": 0
+  },
+  "lp_calls": {
+   "models_checked": 15586,
+   "identical_across_levels": 15586,
+   "changed": 0,
+   "max_delta": 0
+  },
+  "confirmed_critical_pairs": {
+   "models_checked": 15586,
+   "identical_across_levels": 15586,
+   "changed": 0,
+   "max_delta": 0
+  }
+ },
+ "source_batches": {
+  "initial_750": 3750,
+  "full_coverage_15288": 76440
+ }
+}

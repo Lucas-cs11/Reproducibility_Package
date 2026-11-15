@@ -1,0 +1,11 @@
+quantity,value
+R1 eligible,2093
+R1 represented (exact),1900
+R1 not-represented (exact),193
+exact represented rate,90.78%
+Wilson 95% CI lower,89.46%
+Wilson 95% CI upper,91.94%
+preregistered threshold,100% (2093/2093)
+gate result,FAIL (below 100%)
+unverifiable (unchanged),54
+anomaly (unchanged),2

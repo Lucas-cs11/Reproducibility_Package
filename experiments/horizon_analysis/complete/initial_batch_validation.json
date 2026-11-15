@@ -1,0 +1,40 @@
+{
+ "cohort_size": 750,
+ "cohort_sha": "a5aebc4bfcd21a4050e0404b6de710a8543467e965638747f9c8ee22505ad88e",
+ "h_levels": 5,
+ "exact_H_ratios": [
+  0.8,
+  1.0,
+  1.2,
+  1.5,
+  2.0
+ ],
+ "H_axis": "H_value = H_base * H_ratio",
+ "expected_records": 3750,
+ "actual_records": 3750,
+ "duplicates": 0,
+ "duplicate_examples": [],
+ "missing_combinations": 0,
+ "missing_examples": [],
+ "model_hash_mismatch": 0,
+ "non_H_invariant_mismatch": 0,
+ "H_axis_mismatch": 0,
+ "H_axis_mismatch_examples": [],
+ "candidate_mode_mismatch": 0,
+ "incomplete_certificate_mode_count": 0,
+ "amb_monotonicity_violations": 0,
+ "timeout": 75,
+ "INC": 0,
+ "ERROR": 0,
+ "execution_status": {
+  "COMPLETED": 3675,
+  "TIMEOUT": 75
+ },
+ "verdict_counts": {
+  "AMB": 3675,
+  "INC": 75
+ },
+ "five_level_complete_models": 734,
+ "counter_completeness": "present",
+ "PASS": true
+}

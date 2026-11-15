@@ -1,0 +1,73 @@
+# Micro benchmark M12: Overlapping enclosures — LP called, confirms AMB
+# Normal branch: t_n [3,5] → t_c [0,0], completion ∈ [3,5]
+# Fault branch:  t_f_body [4,6] → t_c [0,0], completion ∈ [4,6]
+# Enclosures overlap at [4,5] → LP is called → LP confirms T=4..5 feasible → AMB.
+# Contrasts with M11 where enclosures are disjoint and LP is never called.
+# phi = [e_c]
+# result = AMB, lp_calls >= 1
+model_id: M12_overlapping_enclosures
+
+semantics:
+  server: single
+  time: strong
+  completion: first_entry
+
+places:
+  - p0
+  - p_n
+  - p_f
+  - p_pre
+  - p_done
+
+transitions:
+  - id: t_choice_n
+    label: ""
+    fault: false
+    adjustable: false
+    interval: [0, 0]
+
+  - id: t_choice_f
+    label: ""
+    fault: true
+    adjustable: false
+    interval: [0, 0]
+
+  - id: t_n
+    label: ""
+    fault: false
+    adjustable: false
+    interval: [3, 5]
+
+  - id: t_f_body
+    label: ""
+    fault: false
+    adjustable: false
+    interval: [4, 6]
+
+  - id: t_c
+    label: "e_c"
+    fault: false
+    adjustable: false
+    interval: [0, 0]
+
+arcs:
+  - [p0, t_choice_n]
+  - [t_choice_n, p_n]
+  - [p0, t_choice_f]
+  - [t_choice_f, p_f]
+  - [p_n, t_n]
+  - [t_n, p_pre]
+  - [p_f, t_f_body]
+  - [t_f_body, p_pre]
+  - [p_pre, t_c]
+  - [t_c, p_done]
+
+initial_marking:
+  p0: 1
+
+completion_markings:
+  - {p_done: 1}
+
+bounds:
+  L: 2
+  H: 10

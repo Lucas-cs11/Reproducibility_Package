@@ -1,0 +1,9 @@
+metric,value
+cases sampled,16
+pairs validated,52
+certificate (feasible) pairs,16
+infeasible overlap pairs,36
+selection rule,first 16 fullscale AMB FIRST_CERTIFICATE pairs + first 6 LP-infeasible overlap pairs per E3 multi-pair AMB case (6 cases)
+float/exact agreements,52
+float/exact disagreements,0
+incomparable (solver error on either side),0

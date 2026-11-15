@@ -1,0 +1,15 @@
+CPython 3.11.15
+
+This is the interpreter that produced the frozen verification, adjustment and
+benchmark records (recorded in the frozen venv metadata of the experiment workspace).
+
+It is NOT a pip dependency. Obtain it, for example, with:
+    uv venv --python 3.11.15 ../repro_venv   # outside the delivered package
+or install CPython 3.11.15 from python.org / pyenv, then create a virtual environment.
+
+Note: two later experiment lines used different interpreters (recorded in
+experiment_environments.csv): the H-sensitivity line ran on CPython 3.13 with
+numpy 2.3.4 / scipy 1.16.2, and the scalability study ran in a Linux container
+(CPython 3.13, numpy 2.3.4, scipy 1.16.2). Reproducing those lines exactly requires
+their recorded environment, not this one; the frozen records they produced are
+shipped in data/ regardless.

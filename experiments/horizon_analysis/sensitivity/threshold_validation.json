@@ -1,0 +1,34 @@
+{
+ "expected_models": 16038,
+ "actual_models": 16038,
+ "unique_models": 16038,
+ "exact_threshold_count": 16038,
+ "interval_threshold_count": 0,
+ "censored_timeout_count": 0,
+ "solver_unknown_count": 0,
+ "errors": 0,
+ "model_hash_mismatch": 0,
+ "below_side_failures": 0,
+ "above_side_failures": 0,
+ "monotonicity_violations": 0,
+ "ratio_stats": {
+  "n": 16038,
+  "min": 0.14102564102564102,
+  "p05": 0.16666666666666666,
+  "p25": 0.23076923076923078,
+  "median": 0.2777777777777778,
+  "p75": 0.31313131313131315,
+  "p95": 0.3939393939393939,
+  "max": 0.3939393939393939,
+  "mean": 0.27222369688657
+ },
+ "terminal_partition_complete": true,
+ "verified_sweep_levels_forced_to_one": [
+  0.5,
+  0.75,
+  1.0,
+  1.5,
+  2.0
+ ],
+ "PASS": true
+}

@@ -1,0 +1,98 @@
+{
+ "L": 14,
+ "H": 75,
+ "mode": "FIRST_CERTIFICATE",
+ "verdict": "AMB",
+ "enumeration_complete": false,
+ "certificates": 1,
+ "scg_classes": 194,
+ "scg_edges": 284,
+ "runtime_s": 0.79,
+ "stats": {
+  "candidate_words": 54,
+  "candidate_words_processed": 2,
+  "temporal_states": 226,
+  "terminal_pairs": 139,
+  "lp_calls": 139
+ },
+ "first_certificate": {
+  "phi": [
+   "load_done",
+   "load_done",
+   "machining_done",
+   "transfer_done",
+   "inspection_pass",
+   "machining_done",
+   "transfer_done",
+   "unload_done",
+   "inspection_pass",
+   "unload_done"
+  ],
+  "N": [
+   "t_StartLoading",
+   "t_FinishLoading",
+   "t_StartLoading",
+   "t_FinishLoading",
+   "t_StartProcessing",
+   "t_FinishProcessing",
+   "t_StartProcessing",
+   "t_StartTransfer",
+   "t_FinishTransfer",
+   "t_StartInspection",
+   "t_InspectComplete",
+   "t_InspectionPass",
+   "t_FinishProcessing",
+   "t_StartTransfer",
+   "t_FinishTransfer",
+   "t_StartInspection",
+   "t_StartUnloading",
+   "t_FinishUnloading",
+   "t_InspectComplete",
+   "t_InspectionPass",
+   "t_StartUnloading",
+   "t_FinishUnloading"
+  ],
+  "F": [
+   "t_StartLoading",
+   "t_GripperSlipFault",
+   "t_RecoverLoading",
+   "t_FinishLoading",
+   "t_StartLoading",
+   "t_StartProcessing",
+   "t_FinishLoading",
+   "t_FinishProcessing",
+   "t_StartProcessing",
+   "t_StartTransfer",
+   "t_FinishTransfer",
+   "t_StartInspection",
+   "t_InspectComplete",
+   "t_InspectionPass",
+   "t_FinishProcessing",
+   "t_StartTransfer",
+   "t_FinishTransfer",
+   "t_StartInspection",
+   "t_StartUnloading",
+   "t_FinishUnloading",
+   "t_InspectComplete",
+   "t_InspectionPass",
+   "t_StartUnloading",
+   "t_FinishUnloading"
+  ],
+  "overlap": [
+   "48",
+   "49"
+  ],
+  "oracle_overlap_ok": true
+ },
+ "oracle_evidence": {
+  "checked": true,
+  "overlap": [
+   "48",
+   "49"
+  ],
+  "ok": true,
+  "word_equal": true,
+  "common_T": "48"
+ },
+ "side": "before"
+}

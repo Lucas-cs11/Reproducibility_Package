@@ -1,0 +1,10 @@
+{
+  "result": "AMB",
+  "candidate_words": [["e_c"]],
+  "certificate_count": 1,
+  "inconclusive_reason": null,
+  "repair": {
+    "status": "FAILURE",
+    "modified_transitions": ["t_adj"]
+  }
+}

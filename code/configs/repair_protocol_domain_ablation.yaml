@@ -1,0 +1,62 @@
+protocol_version: 3
+status: repair_experiment_domain_ablation_r3c2
+
+# R3-2c held-out diagnostic run (EXPLORATORY — not the paper's final numbers).
+#
+# Held-out stratified 40-instance set (disjoint from the R3-2b 40-instance
+# pilot).  Five domain policies:
+#   wide / moderate / narrow   (R3-2b ladder, FROZEN — no tuning)
+#   wide-no-fast               (ablation: compressed recovery [0,1] removed)
+#   wide-no-delayed            (ablation: delayed recovery [3,5] removed)
+#
+# Purpose:
+#   * validate on held-out data that the wide->moderate success cliff is a
+#     real mechanism (a finding to explain), not a sampling artifact or a
+#     policy-design defect;
+#   * attribute the cliff to the fast vs delayed recovery options via the
+#     two single-mechanism ablations.
+#
+# All runs use the R3-2a exact-critical-sequence-preservation constraint.
+
+backend: greedy
+
+delivered_records:
+  - experiments/adjustment_sensitivity/domain_independent_set_results.csv
+  - experiments/adjustment_sensitivity/domain_pilot/heldout_r3c2/repair_results.json
+
+restrict_model_ids_from: configs/r3_2c_diagnostic_model_ids.txt
+
+task_constraint: exact_critical_sequence_preservation
+
+domain_policies:
+  - wide
+  - moderate
+  - narrow
+  - wide-no-fast
+  - wide-no-delayed
+
+repair_domains:
+  - extended
+
+limits:
+  verify_timeout_seconds: 120
+  repair_timeout_seconds: 300
+
+verifier:
+  complete_set: true
+  budget: null
+
+# --- provenance of the frozen records (inspection only) ---------------------
+# This protocol records how the delivered frozen records were produced in the
+# ORIGINAL internal run workspace. It is not an entry point of this package:
+# no delivered script executes this file, and no config input file is needed
+# to reproduce the delivered statistics. The original run's JSON result files
+# are not part of this package; the delivered frozen equivalents are:
+source_records_original_run:
+  delivered_equivalents:
+    - experiments/verification/verification_results.csv.gz
+    - experiments/adjustment_sensitivity/domain_independent_set_results.csv
+    - experiments/adjustment_sensitivity/domain_pilot/heldout_r3c2/repair_results.json
+  note: "Same R3-2c held-out cohort (40 instances x 5 policies = 200 records); the delivered CSV is the derived cohort table and the JSON holds the raw records."
+
+checkpoint_interval: 50

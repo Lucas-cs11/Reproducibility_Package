@@ -1,0 +1,35 @@
+protocol_version: 3
+status: repair_experiment
+
+# Repair experiment: for all AMB unique parameter configurations (2160 total), take one seed each
+# Run separately with standard and extended repair domain
+# Compare to show repair authority's effect on repair success rate (sensitivity analysis)
+
+# repair_domains:
+#   standard: 3 intervals, coarse granularity ~1.0 (current default)
+#   extended: 5 intervals, resolution 0.5 (includes fast-recovery [0,1] and delayed-recovery [3,5])
+#             corresponds to protocol controller_time_grids=0.5
+repair_domains:
+  - extended
+
+limits:
+  verify_timeout_seconds: 120
+  repair_timeout_seconds: 300
+
+verifier:
+  complete_set: true
+  budget: null
+
+# --- provenance of the frozen records (inspection only) ---------------------
+# This protocol records how the delivered frozen records were produced in the
+# ORIGINAL internal run workspace. It is not an entry point of this package:
+# no delivered script executes this file, and no config input file is needed
+# to reproduce the delivered statistics. The original run's JSON result files
+# are not part of this package; the delivered frozen equivalents are:
+source_records_original_run:
+  delivered_equivalents:
+    - experiments/verification/verification_results.csv.gz
+    - experiments/interval_adjustment/
+  note: "Original-run inputs are not shipped; the frozen records under experiments/ are the delivered evidence."
+
+checkpoint_interval: 100

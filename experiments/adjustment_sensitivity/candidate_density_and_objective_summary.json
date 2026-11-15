@@ -1,0 +1,140 @@
+{
+  "R3-5A": {
+    "base": {
+      "both_success": 50,
+      "counters_median": {
+        "candidate_generation": 47,
+        "n_modified_median": 2.0,
+        "runtime_s": 2.1038,
+        "verification_lp_calls": 57,
+        "verifier_evaluations": 42
+      },
+      "exact_assignment_agreement": 1.0,
+      "modified_set_agreement": 1.0,
+      "n": 51,
+      "success": 50,
+      "success_rate": 0.9804,
+      "timeout": 0,
+      "transition_vs_base": {
+        "FAILURE->FAILURE": 1,
+        "SUCCESS->SUCCESS": 50
+      }
+    },
+    "coarse": {
+      "both_success": 50,
+      "counters_median": {
+        "candidate_generation": 31,
+        "n_modified_median": 2.0,
+        "runtime_s": 1.5196,
+        "verification_lp_calls": 32,
+        "verifier_evaluations": 26
+      },
+      "exact_assignment_agreement": 0.48,
+      "modified_set_agreement": 0.98,
+      "n": 52,
+      "success": 50,
+      "success_rate": 0.9615,
+      "timeout": 0,
+      "transition_vs_base": {
+        "FAILURE->FAILURE": 1,
+        "SUCCESS->SUCCESS": 50
+      }
+    },
+    "fine": {
+      "both_success": 50,
+      "counters_median": {
+        "candidate_generation": 82.5,
+        "n_modified_median": 2.0,
+        "runtime_s": 4.55295,
+        "verification_lp_calls": 97.0,
+        "verifier_evaluations": 73.5
+      },
+      "exact_assignment_agreement": 0.26,
+      "modified_set_agreement": 0.98,
+      "n": 50,
+      "success": 50,
+      "success_rate": 1.0,
+      "timeout": 0,
+      "transition_vs_base": {
+        "SUCCESS->SUCCESS": 50
+      }
+    }
+  },
+  "R3-5B": {
+    "O0": {
+      "both_success": 50,
+      "counters_median": {
+        "candidate_generation": 47,
+        "n_modified_median_diff": 0.0,
+        "runtime_s": 2.1038,
+        "verifier_evaluations": 42
+      },
+      "exact_assignment_agreement": 1.0,
+      "modified_set_agreement": 1.0,
+      "n": 51,
+      "outcome_vs_O0": {
+        "FAILURE->FAILURE": 1,
+        "SUCCESS->SUCCESS": 50
+      },
+      "success": 50,
+      "success_rate": 0.9804,
+      "timeout": 0
+    },
+    "O1": {
+      "both_success": 50,
+      "counters_median": {
+        "candidate_generation": 46.0,
+        "n_modified_median_diff": 0.0,
+        "runtime_s": 3.9566500000000002,
+        "verifier_evaluations": 42.0
+      },
+      "exact_assignment_agreement": 1.0,
+      "modified_set_agreement": 1.0,
+      "n": 50,
+      "outcome_vs_O0": {
+        "SUCCESS->SUCCESS": 50
+      },
+      "success": 50,
+      "success_rate": 1.0,
+      "timeout": 0
+    },
+    "O2": {
+      "both_success": 50,
+      "counters_median": {
+        "candidate_generation": 37,
+        "n_modified_median_diff": 1.0,
+        "runtime_s": 1.6931,
+        "verifier_evaluations": 37
+      },
+      "exact_assignment_agreement": 0.06,
+      "modified_set_agreement": 0.38,
+      "n": 51,
+      "outcome_vs_O0": {
+        "FAILURE->FAILURE": 1,
+        "SUCCESS->SUCCESS": 50
+      },
+      "success": 50,
+      "success_rate": 0.9804,
+      "timeout": 0
+    },
+    "O3": {
+      "both_success": 50,
+      "counters_median": {
+        "candidate_generation": 47,
+        "n_modified_median_diff": 0.0,
+        "runtime_s": 2.222,
+        "verifier_evaluations": 42
+      },
+      "exact_assignment_agreement": 1.0,
+      "modified_set_agreement": 1.0,
+      "n": 51,
+      "outcome_vs_O0": {
+        "FAILURE->FAILURE": 1,
+        "SUCCESS->SUCCESS": 50
+      },
+      "success": 50,
+      "success_rate": 0.9804,
+      "timeout": 0
+    }
+  }
+}

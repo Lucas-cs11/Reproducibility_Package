@@ -1,0 +1,13 @@
+# Pinned pip requirements for reproducing the paper's experiments.
+# Interpreter requirement (NOT pip-installable): CPython 3.11.15 -- see
+# environment/python-version.txt and environment/experiment_environments.csv.
+#
+# Evidence: these are the versions recorded in the frozen experiment environments
+# (the adjustment study venv for numpy/scipy/pyyaml/pytest; the benchmark workspace
+# venv for pandas/matplotlib). See experiment_environments.csv for per-experiment detail.
+numpy==2.4.6
+scipy==1.16.2
+pandas==3.0.5
+matplotlib==3.11.1
+PyYAML==6.0.3
+pytest==9.2.0

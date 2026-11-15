@@ -1,0 +1,73 @@
+# Micro benchmark M10: Zero-time unobservable cycle → INC
+# A zero-time self-loop t_loop [0,0] and zero-time exit t_exit [0,0] both enabled at p_loop.
+# Urgency: both have latest=0, creating an infinite unresolvable conflict in the expansion.
+# The temporal expansion budget is exhausted → INC.
+# A fault branch is added so a candidate word ["e_c"] exists and the expansion is attempted.
+#
+# sigma_N involves the zero-time cycle; sigma_F = [t_choice_f, t_f_body]
+# phi = [e_c]
+model_id: M10_zero_time_cycle
+
+semantics:
+  server: single
+  time: strong
+  completion: first_entry
+
+places:
+  - p0
+  - p_loop
+  - p_f
+  - p_done
+
+transitions:
+  - id: t_init
+    label: ""
+    fault: false
+    adjustable: false
+    interval: [0, 0]
+
+  - id: t_loop
+    label: ""
+    fault: false
+    adjustable: false
+    interval: [0, 0]
+
+  - id: t_exit
+    label: "e_c"
+    fault: false
+    adjustable: false
+    interval: [0, 0]
+
+  - id: t_choice_f
+    label: ""
+    fault: true
+    adjustable: false
+    interval: [0, 0]
+
+  - id: t_f_body
+    label: "e_c"
+    fault: false
+    adjustable: false
+    interval: [1, 2]
+
+arcs:
+  - [p0, t_init]
+  - [t_init, p_loop]
+  - [p_loop, t_loop]
+  - [t_loop, p_loop]
+  - [p_loop, t_exit]
+  - [t_exit, p_done]
+  - [p0, t_choice_f]
+  - [t_choice_f, p_f]
+  - [p_f, t_f_body]
+  - [t_f_body, p_done]
+
+initial_marking:
+  p0: 1
+
+completion_markings:
+  - {p_done: 1}
+
+bounds:
+  L: 2
+  H: 10

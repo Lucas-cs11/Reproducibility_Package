@@ -1,0 +1,28 @@
+{
+  "schema": "objective-cost-effects-v2",
+  "status": "withdrawn_unsupported",
+  "withdrawn_statistics": {
+    "median_delta_CI": -4.0,
+    "strictly_lower_all_changed": true,
+    "withdrawn_reason": "The value -4.0 (median change of the aggregate adjustment cost C_I under the cost-prioritized objective ordering, with all changed instances strictly lower) cannot be reproduced from the frozen per-instance records. Independent recomputation from the raw task_audit chains (validated 300/300 against the recorded final objectives) gives a median delta C_I of +9/8 over the 31 instances whose modified-transition set changed (+9/16 over all 50 co-successful instances), with only 7 of 31 strictly lower.",
+    "usage_restriction": "This value is retained ONLY as a historical record of a withdrawn claim. It is not a valid statistic, must not be used in the manuscript or in any formal statistical summary, and must not be read as a current result by any reproduction program."
+  },
+  "current_statistics": {
+    "cohort": "50 co-successful instances (objective O0 vs O2, base candidate density, identical original models verified by reference fingerprint)",
+    "modified_transition_set_changed": 31,
+    "full_interval_assignment_changed": 47,
+    "median_delta_m_I_set_changed31": -1,
+    "median_delta_m_I_all50": -1.0,
+    "median_delta_C_I_set_changed31": "9/8",
+    "median_delta_C_I_all50": "9/16",
+    "n_set_changed31_strictly_lower_C_I": 7,
+    "n_set_changed31_strictly_higher_C_I": 24,
+    "n_set_changed31_equal_C_I": 0,
+    "definitions": {
+      "modified_transition_set_changed": "the set of modified transition identities differs between the two objective orderings",
+      "full_interval_assignment_changed": "the complete firing-interval assignment differs between the two objective orderings (exact rational endpoint comparison); an equal modified-transition set does NOT imply an equal assignment"
+    },
+    "source": "experiments/adjustment_sensitivity/r35b_objective_cost_evidence.csv (per-instance, regenerable via reproduce/recompute_objective_ordering.py)"
+  },
+  "manuscript_note": "The manuscript (v32) no longer reports any median cost figure for this comparison. One wording clarification remains advisable: the statement that the objective ordering 'changes the selected repair on 31/50 co-successful instances' refers to the modified-transition SET; the complete interval assignment changes on 47/50. See the package-independent manuscript alignment proposal delivered with the remediation evidence."
+}

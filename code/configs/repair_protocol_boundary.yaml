@@ -1,0 +1,37 @@
+protocol_version: 3
+status: repair_experiment_boundary
+
+# Boundary-sample repair experiment (54 instances)
+# Covers 3 high-complexity combinations filtered out by concurrency_cap=8:
+#   np=2,ops=6 (total ops=12), np=3,ops=4 (total ops=12), np=3,ops=6 (total ops=18)
+#
+# Goal: assess LP-enhanced greedy repair on the most complex RMT-FMS instances
+#
+# Uses LP-enhanced greedy backend (same as repair_protocol_lp_greedy.yaml)
+
+backend: greedy_lp_boundary
+
+restrict_model_ids_from: configs/boundary_model_ids.txt
+
+repair_domains:
+  - extended
+
+limits:
+  verify_timeout_seconds: 120
+  repair_timeout_seconds: 600
+
+verifier:
+  complete_set: true
+  budget: null
+
+# --- provenance of the frozen records (inspection only) ---------------------
+# This protocol records how the delivered frozen records were produced in the
+# ORIGINAL internal run workspace. It is not an entry point of this package:
+# no delivered script executes this file, and no config input file is needed
+# to reproduce the delivered statistics. The original run's JSON result files
+# are not part of this package; the delivered frozen equivalents are:
+source_records_original_run:
+  delivered_equivalents: []
+  note: "Boundary-family repair records are exploratory and were not carried into the delivered experiment set; the frozen boundary model ids are configs/boundary_model_ids.txt."
+
+checkpoint_interval: 18

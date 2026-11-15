@@ -1,0 +1,43 @@
+protocol_version: 3
+status: repair_experiment_lp_greedy
+
+# LP-enhanced greedy repair experiment
+# Uses the same 612 balanced-sample instances as original greedy
+# Adds LP-guided repair level (Level LP) replacing fixed discrete interval search
+#
+# Repair hierarchy: Level 1 (T_delta) → Level 2 (T_cap) → Level 3 (T_L3)
+#                → Level LP (continuous parameter search) → Pair fallback
+#
+# Expected improvements:
+#   - ops=2: from ~30% to ~45-60% (binary search finds precise thresholds)
+#   - ops=4: from 0% to positive success rate (tighten t_proc + precise l_recov)
+#   - ops=6: possible minor improvement (authorized domain remains bottleneck)
+
+backend: greedy_lp
+
+restrict_model_ids_from: configs/balanced_600_model_ids.txt
+
+repair_domains:
+  - extended
+
+limits:
+  verify_timeout_seconds: 120
+  repair_timeout_seconds: 300
+
+verifier:
+  complete_set: true
+  budget: null
+
+# --- provenance of the frozen records (inspection only) ---------------------
+# This protocol records how the delivered frozen records were produced in the
+# ORIGINAL internal run workspace. It is not an entry point of this package:
+# no delivered script executes this file, and no config input file is needed
+# to reproduce the delivered statistics. The original run's JSON result files
+# are not part of this package; the delivered frozen equivalents are:
+source_records_original_run:
+  delivered_equivalents:
+    - experiments/verification/verification_results.csv.gz
+    - experiments/interval_adjustment/
+  note: "Original-run inputs are not shipped; the frozen records under experiments/ are the delivered evidence."
+
+checkpoint_interval: 100
