@@ -1,0 +1,65 @@
+{
+  "arcs": [
+    [
+      "ren_p1",
+      "ren_t0"
+    ],
+    [
+      "ren_t0",
+      "ren_p3"
+    ],
+    [
+      "ren_p2",
+      "ren_t1"
+    ],
+    [
+      "ren_t1",
+      "ren_p0"
+    ]
+  ],
+  "bounds": {
+    "H": "3",
+    "L": 4
+  },
+  "completion_markings": [
+    {
+      "ren_p0": 1,
+      "ren_p3": 1
+    }
+  ],
+  "initial_marking": {
+    "ren_p1": 1,
+    "ren_p2": 1
+  },
+  "model_id": "T02",
+  "oracle": {
+    "derivation": "a,b completes at 2 since b retains age; b cannot fire first",
+    "expected": "VER"
+  },
+  "places": [
+    "ren_p0",
+    "ren_p1",
+    "ren_p2",
+    "ren_p3"
+  ],
+  "transitions": [
+    {
+      "fault": false,
+      "id": "ren_t0",
+      "interval": [
+        "1",
+        "1"
+      ],
+      "label": ""
+    },
+    {
+      "fault": false,
+      "id": "ren_t1",
+      "interval": [
+        "2",
+        "2"
+      ],
+      "label": "x"
+    }
+  ]
+}

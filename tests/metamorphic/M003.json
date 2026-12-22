@@ -1,0 +1,166 @@
+{
+  "arcs": [
+    [
+      "start",
+      "choose_n",
+      2
+    ],
+    [
+      "choose_n",
+      "n",
+      2
+    ],
+    [
+      "start",
+      "choose_f",
+      2
+    ],
+    [
+      "choose_f",
+      "p",
+      2
+    ],
+    [
+      "choose_f",
+      "once",
+      2
+    ],
+    [
+      "n",
+      "normal",
+      2
+    ],
+    [
+      "normal",
+      "done",
+      2
+    ],
+    [
+      "p",
+      "fault",
+      2
+    ],
+    [
+      "once",
+      "fault",
+      2
+    ],
+    [
+      "fault",
+      "p",
+      2
+    ],
+    [
+      "fault",
+      "ready",
+      2
+    ],
+    [
+      "p",
+      "end",
+      2
+    ],
+    [
+      "end",
+      "terminal",
+      2
+    ],
+    [
+      "terminal",
+      "finish",
+      2
+    ],
+    [
+      "ready",
+      "finish",
+      2
+    ],
+    [
+      "finish",
+      "done",
+      2
+    ]
+  ],
+  "bounds": {
+    "H": "4",
+    "L": 4
+  },
+  "completion_markings": [
+    {
+      "done": 2
+    }
+  ],
+  "initial_marking": {
+    "start": 2
+  },
+  "model_id": "T04",
+  "oracle": {
+    "derivation": "choose_n,normal completes at 2. choose_f,fault,end,finish completes at 3 after end resets. Legacy timing completes both at 2.",
+    "expected": "VER"
+  },
+  "places": [
+    "done",
+    "n",
+    "once",
+    "p",
+    "ready",
+    "start",
+    "terminal"
+  ],
+  "transitions": [
+    {
+      "fault": false,
+      "id": "choose_n",
+      "interval": [
+        "0",
+        "0"
+      ],
+      "label": ""
+    },
+    {
+      "fault": false,
+      "id": "choose_f",
+      "interval": [
+        "0",
+        "0"
+      ],
+      "label": ""
+    },
+    {
+      "fault": false,
+      "id": "normal",
+      "interval": [
+        "2",
+        "2"
+      ],
+      "label": "x"
+    },
+    {
+      "fault": true,
+      "id": "fault",
+      "interval": [
+        "1",
+        "1"
+      ],
+      "label": ""
+    },
+    {
+      "fault": false,
+      "id": "end",
+      "interval": [
+        "2",
+        "2"
+      ],
+      "label": "x"
+    },
+    {
+      "fault": false,
+      "id": "finish",
+      "interval": [
+        "0",
+        "0"
+      ],
+      "label": ""
+    }
+  ]
+}

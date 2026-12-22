@@ -1,0 +1,97 @@
+{
+  "model_id": "T12",
+  "places": [
+    "done",
+    "f",
+    "n",
+    "p"
+  ],
+  "transitions": [
+    {
+      "id": "normal",
+      "label": "",
+      "fault": false,
+      "interval": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "fault",
+      "label": "",
+      "fault": true,
+      "interval": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "a",
+      "label": "a",
+      "fault": false,
+      "interval": [
+        "2.00005",
+        "2.00005"
+      ]
+    },
+    {
+      "id": "b",
+      "label": "a",
+      "fault": false,
+      "interval": [
+        "2",
+        "2"
+      ]
+    }
+  ],
+  "arcs": [
+    [
+      "p",
+      "normal"
+    ],
+    [
+      "normal",
+      "n"
+    ],
+    [
+      "p",
+      "fault"
+    ],
+    [
+      "fault",
+      "f"
+    ],
+    [
+      "n",
+      "a"
+    ],
+    [
+      "a",
+      "done"
+    ],
+    [
+      "f",
+      "b"
+    ],
+    [
+      "b",
+      "done"
+    ]
+  ],
+  "initial_marking": {
+    "p": 1
+  },
+  "completion_markings": [
+    {
+      "done": 1
+    }
+  ],
+  "bounds": {
+    "L": 4,
+    "H": "10"
+  },
+  "oracle": {
+    "expected": "VER",
+    "derivation": "Fixed disjoint completion times after separate branch choice"
+  }
+}

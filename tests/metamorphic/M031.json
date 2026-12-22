@@ -1,0 +1,60 @@
+{
+  "arcs": [
+    [
+      "ren_p0",
+      "ren_t0",
+      1
+    ],
+    [
+      "ren_t0",
+      "ren_p0",
+      1
+    ],
+    [
+      "ren_p0",
+      "ren_t1",
+      1
+    ],
+    [
+      "ren_t1",
+      "ren_p1",
+      1
+    ]
+  ],
+  "bounds": {
+    "H": "1",
+    "L": 1
+  },
+  "completion_markings": [
+    {
+      "ren_p1": 1
+    }
+  ],
+  "initial_marking": {
+    "ren_p0": 1
+  },
+  "places": [
+    "ren_p0",
+    "ren_p1"
+  ],
+  "transitions": [
+    {
+      "fault": false,
+      "id": "ren_t0",
+      "interval": [
+        "1",
+        "1"
+      ],
+      "label": ""
+    },
+    {
+      "fault": false,
+      "id": "ren_t1",
+      "interval": [
+        "1",
+        "inf"
+      ],
+      "label": "x"
+    }
+  ]
+}

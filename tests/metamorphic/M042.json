@@ -1,0 +1,41 @@
+{
+  "arcs": [
+    [
+      "late",
+      "z",
+      1
+    ],
+    [
+      "p",
+      "late",
+      1
+    ]
+  ],
+  "bounds": {
+    "H": "2",
+    "L": 1
+  },
+  "completion_markings": [
+    {
+      "p": 1
+    }
+  ],
+  "initial_marking": {
+    "p": 1
+  },
+  "places": [
+    "z",
+    "p"
+  ],
+  "transitions": [
+    {
+      "fault": true,
+      "id": "late",
+      "interval": [
+        "0",
+        "0"
+      ],
+      "label": ""
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "model_id": "T16",
+  "places": [
+    "done",
+    "p"
+  ],
+  "transitions": [
+    {
+      "id": "loop",
+      "label": "",
+      "fault": false,
+      "interval": [
+        "0",
+        "0"
+      ]
+    },
+    {
+      "id": "finish",
+      "label": "a",
+      "fault": false,
+      "interval": [
+        "0",
+        "0"
+      ]
+    }
+  ],
+  "arcs": [
+    [
+      "p",
+      "loop"
+    ],
+    [
+      "loop",
+      "p"
+    ],
+    [
+      "p",
+      "finish"
+    ],
+    [
+      "finish",
+      "done"
+    ]
+  ],
+  "initial_marking": {
+    "p": 1
+  },
+  "completion_markings": [
+    {
+      "done": 1
+    }
+  ],
+  "bounds": {
+    "L": 4,
+    "H": "1"
+  },
+  "oracle": {
+    "expected": "INC",
+    "derivation": "Unbounded invisible zero-time histories; test completeness guard"
+  }
+}

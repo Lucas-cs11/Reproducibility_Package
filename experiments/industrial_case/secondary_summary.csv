@@ -1,8 +1,0 @@
-quantity,value
-R2 population,351
-R2 exact PASS,249
-R2 exact violation,101
-R2 missing-window anomaly,1
-R2 old-fail/exact-pass (boundary artifacts),63
-R2 old-fail/exact-fail (genuine),126
-R2 old-pass/exact-fail,0

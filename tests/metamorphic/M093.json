@@ -1,0 +1,64 @@
+{
+  "arcs": [
+    [
+      "p",
+      "fast",
+      2
+    ],
+    [
+      "fast",
+      "z",
+      2
+    ],
+    [
+      "p",
+      "slow",
+      2
+    ],
+    [
+      "slow",
+      "w",
+      2
+    ]
+  ],
+  "bounds": {
+    "H": "20",
+    "L": 1
+  },
+  "completion_markings": [
+    {
+      "z": 2
+    },
+    {
+      "w": 2
+    }
+  ],
+  "initial_marking": {
+    "p": 2
+  },
+  "places": [
+    "p",
+    "w",
+    "z"
+  ],
+  "transitions": [
+    {
+      "fault": false,
+      "id": "fast",
+      "interval": [
+        "10",
+        "10"
+      ],
+      "label": "x"
+    },
+    {
+      "fault": false,
+      "id": "slow",
+      "interval": [
+        "20",
+        "20"
+      ],
+      "label": "y"
+    }
+  ]
+}

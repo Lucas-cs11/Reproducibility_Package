@@ -1,0 +1,88 @@
+{
+  "arcs": [
+    [
+      "p",
+      "a",
+      1
+    ],
+    [
+      "a",
+      "u",
+      1
+    ],
+    [
+      "q",
+      "b",
+      1
+    ],
+    [
+      "b",
+      "v",
+      1
+    ],
+    [
+      "u",
+      "join",
+      1
+    ],
+    [
+      "v",
+      "join",
+      1
+    ],
+    [
+      "join",
+      "z",
+      1
+    ]
+  ],
+  "bounds": {
+    "H": "18/5",
+    "L": 2
+  },
+  "completion_markings": [
+    {
+      "z": 1
+    }
+  ],
+  "initial_marking": {
+    "p": 1,
+    "q": 1
+  },
+  "places": [
+    "p",
+    "q",
+    "u",
+    "v",
+    "z"
+  ],
+  "transitions": [
+    {
+      "fault": false,
+      "id": "a",
+      "interval": [
+        "6/5",
+        "6/5"
+      ],
+      "label": "x"
+    },
+    {
+      "fault": false,
+      "id": "b",
+      "interval": [
+        "18/5",
+        "18/5"
+      ],
+      "label": "y"
+    },
+    {
+      "fault": false,
+      "id": "join",
+      "interval": [
+        "0",
+        "0"
+      ],
+      "label": ""
+    }
+  ]
+}

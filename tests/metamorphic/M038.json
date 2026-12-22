@@ -1,0 +1,64 @@
+{
+  "arcs": [
+    [
+      "p",
+      "a",
+      4
+    ],
+    [
+      "a",
+      "u",
+      4
+    ],
+    [
+      "p",
+      "b",
+      2
+    ],
+    [
+      "b",
+      "z",
+      2
+    ]
+  ],
+  "bounds": {
+    "H": "4",
+    "L": 2
+  },
+  "completion_markings": [
+    {
+      "z": 4
+    },
+    {
+      "u": 4
+    }
+  ],
+  "initial_marking": {
+    "p": 4
+  },
+  "places": [
+    "p",
+    "u",
+    "z"
+  ],
+  "transitions": [
+    {
+      "fault": false,
+      "id": "a",
+      "interval": [
+        "2",
+        "2"
+      ],
+      "label": "x"
+    },
+    {
+      "fault": false,
+      "id": "b",
+      "interval": [
+        "1",
+        "1"
+      ],
+      "label": "y"
+    }
+  ]
+}

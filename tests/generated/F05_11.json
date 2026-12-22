@@ -1,0 +1,60 @@
+{
+  "arcs": [
+    [
+      "p",
+      "a",
+      1
+    ],
+    [
+      "a",
+      "z",
+      1
+    ],
+    [
+      "p",
+      "f",
+      1
+    ],
+    [
+      "f",
+      "z",
+      1
+    ]
+  ],
+  "bounds": {
+    "H": "7/3",
+    "L": 1
+  },
+  "completion_markings": [
+    {
+      "z": 1
+    }
+  ],
+  "initial_marking": {
+    "p": 1
+  },
+  "places": [
+    "p",
+    "z"
+  ],
+  "transitions": [
+    {
+      "fault": false,
+      "id": "a",
+      "interval": [
+        "7/3",
+        "7/3"
+      ],
+      "label": "x"
+    },
+    {
+      "fault": true,
+      "id": "f",
+      "interval": [
+        "7/3",
+        "7/3"
+      ],
+      "label": ""
+    }
+  ]
+}

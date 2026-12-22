@@ -1,0 +1,97 @@
+{
+  "arcs": [
+    [
+      "p",
+      "normal"
+    ],
+    [
+      "normal",
+      "n"
+    ],
+    [
+      "p",
+      "fault"
+    ],
+    [
+      "fault",
+      "f"
+    ],
+    [
+      "n",
+      "a"
+    ],
+    [
+      "a",
+      "done"
+    ],
+    [
+      "f",
+      "b"
+    ],
+    [
+      "b",
+      "done"
+    ]
+  ],
+  "bounds": {
+    "H": "30",
+    "L": 4
+  },
+  "completion_markings": [
+    {
+      "done": 1
+    }
+  ],
+  "initial_marking": {
+    "p": 1
+  },
+  "model_id": "T11",
+  "oracle": {
+    "derivation": "Closed endpoint {2} is shared",
+    "expected": "AMB"
+  },
+  "places": [
+    "done",
+    "f",
+    "n",
+    "p"
+  ],
+  "transitions": [
+    {
+      "fault": false,
+      "id": "normal",
+      "interval": [
+        "0",
+        "0"
+      ],
+      "label": ""
+    },
+    {
+      "fault": true,
+      "id": "fault",
+      "interval": [
+        "0",
+        "0"
+      ],
+      "label": ""
+    },
+    {
+      "fault": false,
+      "id": "a",
+      "interval": [
+        "3",
+        "6"
+      ],
+      "label": "a"
+    },
+    {
+      "fault": false,
+      "id": "b",
+      "interval": [
+        "6",
+        "12"
+      ],
+      "label": "a"
+    }
+  ]
+}

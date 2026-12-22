@@ -1,0 +1,61 @@
+{
+  "arcs": [
+    [
+      "p",
+      "a"
+    ],
+    [
+      "a",
+      "p"
+    ],
+    [
+      "p",
+      "b"
+    ],
+    [
+      "b",
+      "done"
+    ]
+  ],
+  "bounds": {
+    "H": "4",
+    "L": 5
+  },
+  "completion_markings": [
+    {
+      "done": 1
+    }
+  ],
+  "initial_marking": {
+    "p": 1
+  },
+  "model_id": "T05",
+  "oracle": {
+    "derivation": "a repeatedly fires at integer times; b alone or after a steps, with at most 3 firings by H",
+    "expected": "VER"
+  },
+  "places": [
+    "done",
+    "p"
+  ],
+  "transitions": [
+    {
+      "fault": false,
+      "id": "a",
+      "interval": [
+        "1",
+        "1"
+      ],
+      "label": "x"
+    },
+    {
+      "fault": false,
+      "id": "b",
+      "interval": [
+        "1",
+        "1"
+      ],
+      "label": "y"
+    }
+  ]
+}

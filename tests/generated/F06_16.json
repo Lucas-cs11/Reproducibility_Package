@@ -1,0 +1,60 @@
+{
+  "arcs": [
+    [
+      "p",
+      "a",
+      2
+    ],
+    [
+      "a",
+      "z",
+      2
+    ],
+    [
+      "p",
+      "unused",
+      3
+    ],
+    [
+      "unused",
+      "z",
+      1
+    ]
+  ],
+  "bounds": {
+    "H": "20/3",
+    "L": 1
+  },
+  "completion_markings": [
+    {
+      "z": 2
+    }
+  ],
+  "initial_marking": {
+    "p": 2
+  },
+  "places": [
+    "p",
+    "z"
+  ],
+  "transitions": [
+    {
+      "fault": false,
+      "id": "a",
+      "interval": [
+        "10/3",
+        "10/3"
+      ],
+      "label": "x"
+    },
+    {
+      "fault": false,
+      "id": "unused",
+      "interval": [
+        "0",
+        "0"
+      ],
+      "label": ""
+    }
+  ]
+}

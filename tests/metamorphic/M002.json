@@ -1,0 +1,61 @@
+{
+  "arcs": [
+    [
+      "b",
+      "done"
+    ],
+    [
+      "p",
+      "b"
+    ],
+    [
+      "a",
+      "done"
+    ],
+    [
+      "p",
+      "a"
+    ]
+  ],
+  "bounds": {
+    "H": "2",
+    "L": 4
+  },
+  "completion_markings": [
+    {
+      "done": 1
+    }
+  ],
+  "initial_marking": {
+    "p": 1
+  },
+  "model_id": "T03",
+  "oracle": {
+    "derivation": "Either a or b at 1, both cannot fire",
+    "expected": "VER"
+  },
+  "places": [
+    "p",
+    "done"
+  ],
+  "transitions": [
+    {
+      "fault": false,
+      "id": "b",
+      "interval": [
+        "1",
+        "1"
+      ],
+      "label": "b"
+    },
+    {
+      "fault": false,
+      "id": "a",
+      "interval": [
+        "1",
+        "1"
+      ],
+      "label": "a"
+    }
+  ]
+}

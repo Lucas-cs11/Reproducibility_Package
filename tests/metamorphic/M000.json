@@ -1,0 +1,62 @@
+{
+  "arcs": [
+    [
+      "p",
+      "a"
+    ],
+    [
+      "a",
+      "q"
+    ],
+    [
+      "q",
+      "b"
+    ],
+    [
+      "b",
+      "done"
+    ]
+  ],
+  "bounds": {
+    "H": "9",
+    "L": 4
+  },
+  "completion_markings": [
+    {
+      "done": 1
+    }
+  ],
+  "initial_marking": {
+    "p": 1
+  },
+  "model_id": "T01",
+  "oracle": {
+    "derivation": "a,b completes at 3",
+    "expected": "VER"
+  },
+  "places": [
+    "done",
+    "p",
+    "q"
+  ],
+  "transitions": [
+    {
+      "fault": false,
+      "id": "a",
+      "interval": [
+        "3",
+        "3"
+      ],
+      "label": ""
+    },
+    {
+      "fault": false,
+      "id": "b",
+      "interval": [
+        "6",
+        "6"
+      ],
+      "label": "x"
+    }
+  ]
+}

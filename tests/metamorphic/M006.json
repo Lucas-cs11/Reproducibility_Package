@@ -1,0 +1,44 @@
+{
+  "arcs": [
+    [
+      "ren_p1",
+      "ren_t0"
+    ],
+    [
+      "ren_t0",
+      "ren_p0"
+    ]
+  ],
+  "bounds": {
+    "H": "1",
+    "L": 4
+  },
+  "completion_markings": [
+    {
+      "ren_p0": 1
+    }
+  ],
+  "initial_marking": {
+    "ren_p1": 1
+  },
+  "model_id": "T07",
+  "oracle": {
+    "derivation": "The first completion at time 0 is admissible",
+    "expected": "VER"
+  },
+  "places": [
+    "ren_p0",
+    "ren_p1"
+  ],
+  "transitions": [
+    {
+      "fault": false,
+      "id": "ren_t0",
+      "interval": [
+        "0",
+        "0"
+      ],
+      "label": "a"
+    }
+  ]
+}

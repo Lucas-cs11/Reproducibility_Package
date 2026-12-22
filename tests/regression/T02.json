@@ -1,0 +1,65 @@
+{
+  "model_id": "T02",
+  "places": [
+    "done",
+    "p",
+    "q",
+    "r"
+  ],
+  "transitions": [
+    {
+      "id": "a",
+      "label": "",
+      "fault": false,
+      "interval": [
+        "1",
+        "1"
+      ]
+    },
+    {
+      "id": "b",
+      "label": "x",
+      "fault": false,
+      "interval": [
+        "2",
+        "2"
+      ]
+    }
+  ],
+  "arcs": [
+    [
+      "p",
+      "a"
+    ],
+    [
+      "a",
+      "r"
+    ],
+    [
+      "q",
+      "b"
+    ],
+    [
+      "b",
+      "done"
+    ]
+  ],
+  "initial_marking": {
+    "p": 1,
+    "q": 1
+  },
+  "completion_markings": [
+    {
+      "r": 1,
+      "done": 1
+    }
+  ],
+  "bounds": {
+    "L": 4,
+    "H": "3"
+  },
+  "oracle": {
+    "expected": "VER",
+    "derivation": "a,b completes at 2 since b retains age; b cannot fire first"
+  }
+}

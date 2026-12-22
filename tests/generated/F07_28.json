@@ -1,0 +1,68 @@
+{
+  "arcs": [
+    [
+      "p",
+      "reset",
+      2
+    ],
+    [
+      "q",
+      "reset",
+      1
+    ],
+    [
+      "reset",
+      "p",
+      2
+    ],
+    [
+      "p",
+      "other",
+      2
+    ],
+    [
+      "other",
+      "z",
+      1
+    ]
+  ],
+  "bounds": {
+    "H": "15/2",
+    "L": 1
+  },
+  "completion_markings": [
+    {
+      "p": 0,
+      "z": 1
+    }
+  ],
+  "initial_marking": {
+    "p": 2,
+    "q": 1
+  },
+  "places": [
+    "p",
+    "q",
+    "z"
+  ],
+  "transitions": [
+    {
+      "fault": false,
+      "id": "reset",
+      "interval": [
+        "1",
+        "1"
+      ],
+      "label": ""
+    },
+    {
+      "fault": false,
+      "id": "other",
+      "interval": [
+        "2",
+        "2"
+      ],
+      "label": "x"
+    }
+  ]
+}

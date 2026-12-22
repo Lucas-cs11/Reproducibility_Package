@@ -1,0 +1,79 @@
+{
+  "arcs": [
+    [
+      "p",
+      "start"
+    ],
+    [
+      "start",
+      "q"
+    ],
+    [
+      "q",
+      "rework"
+    ],
+    [
+      "rework",
+      "p"
+    ],
+    [
+      "q",
+      "finish"
+    ],
+    [
+      "finish",
+      "done"
+    ]
+  ],
+  "bounds": {
+    "H": "6",
+    "L": 5
+  },
+  "completion_markings": [
+    {
+      "done": 1
+    }
+  ],
+  "initial_marking": {
+    "p": 1
+  },
+  "model_id": "T15",
+  "oracle": {
+    "derivation": "Completions at 2 and 4, rework costs 2 and produces fault history",
+    "expected": "VER"
+  },
+  "places": [
+    "done",
+    "p",
+    "q"
+  ],
+  "transitions": [
+    {
+      "fault": false,
+      "id": "start",
+      "interval": [
+        "1",
+        "1"
+      ],
+      "label": ""
+    },
+    {
+      "fault": true,
+      "id": "rework",
+      "interval": [
+        "1",
+        "1"
+      ],
+      "label": ""
+    },
+    {
+      "fault": false,
+      "id": "finish",
+      "interval": [
+        "1",
+        "1"
+      ],
+      "label": "a"
+    }
+  ]
+}

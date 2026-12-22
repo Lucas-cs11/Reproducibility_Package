@@ -1,0 +1,61 @@
+{
+  "arcs": [
+    [
+      "p",
+      "a"
+    ],
+    [
+      "a",
+      "done"
+    ],
+    [
+      "p",
+      "b"
+    ],
+    [
+      "b",
+      "done"
+    ]
+  ],
+  "bounds": {
+    "H": "12",
+    "L": 4
+  },
+  "completion_markings": [
+    {
+      "done": 1
+    }
+  ],
+  "initial_marking": {
+    "p": 1
+  },
+  "model_id": "T06",
+  "oracle": {
+    "derivation": "a is blocked by b's deadline. b completes at 1",
+    "expected": "VER"
+  },
+  "places": [
+    "done",
+    "p"
+  ],
+  "transitions": [
+    {
+      "fault": false,
+      "id": "a",
+      "interval": [
+        "9",
+        "9"
+      ],
+      "label": ""
+    },
+    {
+      "fault": false,
+      "id": "b",
+      "interval": [
+        "3",
+        "3"
+      ],
+      "label": "b"
+    }
+  ]
+}

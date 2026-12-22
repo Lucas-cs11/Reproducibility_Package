@@ -1,6 +1,0 @@
-quantity,value,note
-H,2.442000,"outward-rounded max completed calibration trace duration (global, both locations)"
-L,4,frozen observation bound
-grid,0.0012,native quantization (s)
-n_eligible_completed_cal,2156,
-max_completion_observed,2.442000,
