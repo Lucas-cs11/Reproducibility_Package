@@ -1,82 +1,26 @@
 {
-  "wave": 29,
+  "wave": 30,
   "jobs": [
     {
       "group": "A4",
-      "start": 34925,
-      "end": 35053,
+      "start": 36205,
+      "end": 36333,
       "calls": 256,
-      "plan_sha256": "b2ba48d89229ca4fbecf81889eee42071fa200ca8a368d8e6a9922c6c2393b7f"
+      "plan_sha256": "c799db3e3ec86468f6921e0e869520f7ec214fae6d90165bb762251236f811da"
     },
     {
       "group": "A4",
-      "start": 35053,
-      "end": 35181,
-      "calls": 256,
-      "plan_sha256": "2540c54560f3e1e12924218cfee88a37378e7d46597c95ca557cdbab5bcb7d5d"
-    },
-    {
-      "group": "A4",
-      "start": 35181,
-      "end": 35309,
-      "calls": 256,
-      "plan_sha256": "597ee02da4f2e5ed9b05a4f157d9f94932819255ca2eb36b97944ddb886b7a9e"
-    },
-    {
-      "group": "A4",
-      "start": 35309,
-      "end": 35437,
-      "calls": 256,
-      "plan_sha256": "951a18c29f6aa7dfb8a4066b8db0086b0ed019a1c510fe5f06b654284f524ded"
-    },
-    {
-      "group": "A4",
-      "start": 35437,
-      "end": 35565,
-      "calls": 256,
-      "plan_sha256": "8577192312f422dd98ed60bc74afc1680bf3ef9e11489a95d53ac41996740595"
-    },
-    {
-      "group": "A4",
-      "start": 35565,
-      "end": 35693,
-      "calls": 256,
-      "plan_sha256": "a816141489dabb603482c40ee1140af384b13a814c4a3be92870a13ddcdd10f0"
-    },
-    {
-      "group": "A4",
-      "start": 35693,
-      "end": 35821,
-      "calls": 256,
-      "plan_sha256": "a4042431e8379892e8a7f33baad87d7a3288664da12e212e9d390fa2c064c50e"
-    },
-    {
-      "group": "A4",
-      "start": 35821,
-      "end": 35949,
-      "calls": 256,
-      "plan_sha256": "11d2f359db8b2de1532b99946751ad1f44eb94cf97735d801c51fbf63c709b7f"
-    },
-    {
-      "group": "A4",
-      "start": 35949,
-      "end": 36077,
-      "calls": 256,
-      "plan_sha256": "40be1dbaf77b4adc0fb79cf1f4de722d67f421bcd914787d10bbad5f10b2b202"
-    },
-    {
-      "group": "A4",
-      "start": 36077,
-      "end": 36205,
-      "calls": 256,
-      "plan_sha256": "23a8c4563ae508edc7050bed0359cec35287ad4494f596a0845f3525ba415e63"
+      "start": 36333,
+      "end": 36450,
+      "calls": 234,
+      "plan_sha256": "3e10f46e69808b0df001d2f4bf754901a49d6852ce5ab1705b19ec25ba645386"
     }
   ],
-  "calls": 2560,
-  "used_worker_seconds": 95876.59899219996,
-  "reserved_worker_seconds": 312320,
-  "a4_start": 34925,
-  "a4_end": 36205,
+  "calls": 490,
+  "used_worker_seconds": 98785.28421475996,
+  "reserved_worker_seconds": 59780,
+  "a4_start": 36205,
+  "a4_end": 36450,
   "a3_start": 5589,
   "a3_end": 5589
 }
