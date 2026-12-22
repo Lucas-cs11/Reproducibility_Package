@@ -1,0 +1,96 @@
+{
+  "wave": 2,
+  "jobs": [
+    {
+      "group": "A4",
+      "start": 365,
+      "end": 493,
+      "calls": 256,
+      "plan_sha256": "bdacec4e6ff6dcdb85e2550d39132864fc0b57251dcd84bb4bafe87bfd8581d6"
+    },
+    {
+      "group": "A4",
+      "start": 493,
+      "end": 621,
+      "calls": 256,
+      "plan_sha256": "e5aaab3c18fe10ff64d64a7e0832fed168ca66e27df773638c29dfecec8c9a11"
+    },
+    {
+      "group": "A4",
+      "start": 621,
+      "end": 749,
+      "calls": 256,
+      "plan_sha256": "7e3bbb37890b3ba48044ffdb232b2c4808777ee6c2ae59a3e852969c214b7429"
+    },
+    {
+      "group": "A4",
+      "start": 749,
+      "end": 877,
+      "calls": 256,
+      "plan_sha256": "017c4e1786211a408f2df09433b43180f91f48f3e663d7b71534930c69c8e51e"
+    },
+    {
+      "group": "A4",
+      "start": 877,
+      "end": 1005,
+      "calls": 256,
+      "plan_sha256": "17d64f295d7b4eeed21f2395017f673915c2f01daa2ef410ff637dd1fe8475cd"
+    },
+    {
+      "group": "A4",
+      "start": 1005,
+      "end": 1133,
+      "calls": 256,
+      "plan_sha256": "d05aa4564c7fbcd2886563772ab4b852101996673c552731dbd8992dbed9ee6d"
+    },
+    {
+      "group": "A4",
+      "start": 1133,
+      "end": 1261,
+      "calls": 256,
+      "plan_sha256": "1f12678dc95b1dcddbba3481c7624a4632dea205d0ba2709b7344e0af4d46289"
+    },
+    {
+      "group": "A4",
+      "start": 1261,
+      "end": 1389,
+      "calls": 256,
+      "plan_sha256": "38f22718a8df4e9b7e3a42a188ac47943d85867298f7b8d338895d07d6caa242"
+    },
+    {
+      "group": "A4",
+      "start": 1389,
+      "end": 1517,
+      "calls": 256,
+      "plan_sha256": "311a2e2727a5176fc206cb6a9d728c0108db126e48070740880ab50586d3d102"
+    },
+    {
+      "group": "A4",
+      "start": 1517,
+      "end": 1645,
+      "calls": 256,
+      "plan_sha256": "f6e42ff0fff291deaac86e6a17ae65a76397d73abce8b9125b68c8ce8e0332fb"
+    },
+    {
+      "group": "A3",
+      "start": 56,
+      "end": 184,
+      "calls": 128,
+      "plan_sha256": "dcd191b0bd53b5d2a276d2482785799e49ef8f07ec1be4960157c86cd860f015"
+    },
+    {
+      "group": "A3",
+      "start": 184,
+      "end": 312,
+      "calls": 128,
+      "plan_sha256": "990bfef14277a32aaa4ad89b9f5b76bc6bbca3f115c7f84708e5ca3dfa92bbd6"
+    }
+  ],
+  "calls": 2816,
+  "used_worker_seconds": 915.5613336339978,
+  "reserved_worker_seconds": 343552,
+  "a4_start": 365,
+  "a4_end": 1645,
+  "a3_start": 56,
+  "a3_end": 312
+}
