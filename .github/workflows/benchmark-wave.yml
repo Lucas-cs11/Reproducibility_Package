@@ -1,0 +1,56 @@
+name: bounded-benchmark-wave
+on:
+  push:
+    branches: [benchmark-wave-01-20261222]
+permissions:
+  contents: read
+env:
+  PYTHONPATH: ./production:.
+  PYTHONDONTWRITEBYTECODE: '1'
+  PYTHONHASHSEED: '0'
+  OMP_NUM_THREADS: '1'
+  OPENBLAS_NUM_THREADS: '1'
+  MKL_NUM_THREADS: '1'
+  NUMEXPR_NUM_THREADS: '1'
+  BLIS_NUM_THREADS: '1'
+jobs:
+  evaluation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        shard: [a4-0,a4-1,a4-2,a4-3,a3-0]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.13.5'
+      - run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          sha256sum -c benchmark_run/runtime.sha256 --quiet
+          sha256sum -c wave_payload/SHA256SUMS.txt --quiet
+          python -m pip install -r requirements.txt
+          unzip -q wave_payload/${{ matrix.shard }}.zip
+          mkdir -p result
+          (echo "$GITHUB_RUN_ID $GITHUB_JOB $GITHUB_SHA $ImageVersion"; lscpu; nproc; free -b; python -m pip freeze) > result/runner.txt
+          cp wave_plan.json result/plan.json
+          python -m benchmark_run.dispatch wave_plan.json result/data --workers 2
+      - if: always()
+        run: |
+          if test -d result; then (cd result; find . -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS.txt); fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: benchmark-wave-01-${{ matrix.shard }}
+          path: result/
+          retention-days: 1
+  aggregate:
+    if: always()
+    needs: evaluation
+    runs-on: ubuntu-24.04
+    steps:
+      - run: test "${{ needs.evaluation.result }}" = success
