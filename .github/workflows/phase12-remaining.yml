@@ -1,0 +1,64 @@
+name: Phase12 remaining frozen correctness
+on:
+  push:
+    branches: [phase12-remaining-20261222]
+permissions:
+  contents: read
+env:
+  PYTHONPATH: ./production:.
+  PYTHONDONTWRITEBYTECODE: '1'
+  PYTHONHASHSEED: '0'
+  OMP_NUM_THREADS: '1'
+  OPENBLAS_NUM_THREADS: '1'
+  MKL_NUM_THREADS: '1'
+  NUMEXPR_NUM_THREADS: '1'
+  BLIS_NUM_THREADS: '1'
+jobs:
+  shard:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        shard: [0,1,2,3,4,5,6,7,8,9,10,11]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.13.5'
+      - name: Verify exact source and inputs
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          sha256sum -c manifests/ci.sha256 --quiet
+          sha256sum -c manifests/extended.sha256 --quiet
+          python -m pip install -r requirements.txt
+      - name: Run exact frozen requests and independent gate
+        run: |
+          mkdir reports
+          (echo "$GITHUB_RUN_ID $GITHUB_JOB $GITHUB_SHA $ImageVersion"; lscpu; nproc; free -b; python -V; python -m pip freeze) > reports/environment.txt
+          set -o pipefail
+          python scripts/phase12_shard.py reports/data --groups historical manufacturing --workers 2 --shard ${{ matrix.shard }} | tee reports/run.log
+          python - <<'PY2' | tee reports/gate.json
+          import json
+          from pathlib import Path
+          from scripts.ci_gate import gate
+          p=Path('reports/shard_plan.json')
+          print(json.dumps(gate(Path('reports/data'),{r['group'] for r in json.loads(p.read_text())['rows']},plan=p),sort_keys=True))
+          PY2
+          (cd reports && find . -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: remaining-${{ matrix.shard }}
+          path: reports/
+          retention-days: 1
+          compression-level: 9
+  aggregate:
+    if: always()
+    needs: shard
+    runs-on: ubuntu-24.04
+    steps:
+      - run: test "${{ needs.shard.result }}" = success
