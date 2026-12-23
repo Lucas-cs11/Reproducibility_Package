@@ -64,12 +64,17 @@ jobs:
           cat cycle_pieces/corpus-*.bin > corpus.tar.gz
           sha256sum -c cycle_control/corpus.sha256 --quiet
           tar -xzf corpus.tar.gz
-          python cycle_control/make_plan.py ${{ matrix.shard }} wave_plan.json
+          if python -c 'import json; exit(0 if json.load(open("cycle_control/current.json")).get("stage")==2 else 1)'; then
+            python cycle_control/make_stage2_plan.py ${{ matrix.shard }} wave_plan.json
+          else
+            python cycle_control/make_plan.py ${{ matrix.shard }} wave_plan.json
+          fi
           python -m pip install -r requirements.txt
           mkdir -p result
           (echo "$GITHUB_RUN_ID $GITHUB_JOB $GITHUB_SHA $ImageVersion"; lscpu; nproc; free -b; python -m pip freeze) > result/runner.txt
           cp wave_plan.json result/plan.json
-          python -m cycle_run.dispatch wave_plan.json result/data --workers ${{ needs.prepare.outputs.workers }} --mem-gib 4
+          mem_gib=$(python -c 'import json; c=json.load(open("cycle_control/current.json")); print(8 if c.get("stage")==2 and c["workers"]==1 and c["mem_gib"]==8 else 4)')
+          python -m cycle_run.dispatch wave_plan.json result/data --workers ${{ needs.prepare.outputs.workers }} --mem-gib "$mem_gib"
       - if: always()
         run: |
           if test -d result; then (cd result; find . -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS.txt); fi
